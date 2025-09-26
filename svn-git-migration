@@ -1,8 +1,8 @@
 #!/bin/bash
 
 ################################################################################
-# Script: svn-git-migration
-# 
+# Script: migrate_svn_to_git.sh
+#
 # Description:
 #   Clones an SVN repository and pushes it to a remote Git repository. Intended
 #   to be run regularly (e.g., daily via Task Scheduler on Windows using WSL).
@@ -25,6 +25,7 @@
 # export DEV_HOME=~/dev/                               # Local dev directory
 # export SVN_PASS=password                             # Plaintext SVN password (consider using a secure method)
 # export SVN_ADDRESS=http://10.0.3.7/svn/auriga/       # SVN repository URL
+# export GIT_PASS=password;
 # export GIT_ADDRESS=https://nwg@dev.azure.com/nwg/Ahead/_git/ahead  # Git remote URL
 
 # === Debug Output ===
@@ -42,13 +43,13 @@ echo "$SVN_PASS" | git svn rebase
 # === Setup Git Remote ===
 echo "[INFO] Setting up Git remote...
 cd "$DEV_HOME/auriga" || exit 1"
+git remote remove origin
 git remote add origin "$GIT_ADDRESS"
 
 # === Push to Git ===
 echo "[INFO] Deleting old remote branch (if it exists)..."
-git push origin --delete master-backup
+echo "$GIT_PASS" | git push origin --delete master-backup
 
 echo "[INFO] Pushing to remote branch master-backup..."
 git push -u origin HEAD:master-backup
-
-echo "[SUCCESS] Migration complete."
+echo "[SUCCESS] Migration complete."                                                                                                                                             
